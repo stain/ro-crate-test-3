@@ -12,4 +12,28 @@ Terms defined by Test profile 2. Their identifiers do not depend on the profile'
 
 Each term's IRI is `https://stain.github.io/ro-crate-test-3/terms#<Name>`, the same in every version of the profile. The terms are also available as an [RO-Crate](ro-crate-metadata.json).
 
-No terms are defined yet.
+## Other terms
+
+<a id="Chocolate"></a>
+
+### Chocolate
+
+IRI: `https://stain.github.io/ro-crate-test-3/terms#Chocolate`
+
+The chocolate flavour.
+
+<a id="Strawberry"></a>
+
+### Strawberry
+
+IRI: `https://stain.github.io/ro-crate-test-3/terms#Strawberry`
+
+The strawberry flavour.
+
+<a id="Vanilla"></a>
+
+### Vanilla
+
+IRI: `https://stain.github.io/ro-crate-test-3/terms#Vanilla`
+
+The vanilla flavour.
