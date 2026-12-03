@@ -19,7 +19,21 @@
       "datePublished": "2026-12-03",
       "conformsTo": {
         "@id": "https://stain.github.io/ro-crate-test-3/dev"
+      },
+      "about": {
+        "@id": "#shop"
       }
+    },
+    {
+      "@id": "#shop",
+      "@type": "IceCreamShop",
+      "name": "Example Ice Cream Shop",
+      "hasMenu": {"@id": "#menu"}
+    },
+    {
+      "@id": "#menu",
+      "@type": "Menu",
+      "name": "Ice cream menu"
     },
     {
       "@id": "https://stain.github.io/ro-crate-test-3/dev",

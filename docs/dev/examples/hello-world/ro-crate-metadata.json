@@ -10,11 +10,31 @@
     {
       "@id": "./",
       "@type": "Dataset",
-      "name": "Hello world",
-      "description": "The smallest RO-Crate that follows this profile.",
+      "name": "Example ice cream shop",
+      "description": "A fictional ice cream shop and its menu.",
       "datePublished": "2026-12-03",
       "license": {"@id": "http://spdx.org/licenses/CC0-1.0"},
-      "conformsTo": {"@id": "https://stain.github.io/ro-crate-test-3/dev"}
+      "conformsTo": {"@id": "https://stain.github.io/ro-crate-test-3/dev"},
+      "about": {"@id": "#shop"}
+    },
+    {
+      "@id": "#shop",
+      "@type": "IceCreamShop",
+      "name": "Example Ice Cream Shop",
+      "openingHours": "Mo-Fr 12:00-18:00",
+      "hasMenu": {"@id": "#menu"}
+    },
+    {
+      "@id": "#menu",
+      "@type": "Menu",
+      "name": "Ice cream menu",
+      "hasMenuItem": {"@id": "#vanilla"}
+    },
+    {
+      "@id": "#vanilla",
+      "@type": "MenuItem",
+      "name": "Vanilla ice cream",
+      "description": "A scoop of vanilla ice cream."
     },
     {
       "@id": "http://spdx.org/licenses/CC0-1.0",

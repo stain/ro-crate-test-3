@@ -23,8 +23,9 @@ signposting:
 
 ## Overview
 
-TODO: what this profile is for: which RO-Crates follow it, who makes them,
-who uses them, and what it adds to [RO-Crate 1.3](https://w3id.org/ro/crate/1.3).
+This profile describes ice cream shops and their menus in
+[RO-Crate 1.3](https://w3id.org/ro/crate/1.3). The root dataset refers to
+one or more shops, each with a structured menu; menus may also list items.
 
 ## Using the profile
 
@@ -60,6 +61,9 @@ using the Profile Crate.
 
 ## Examples
 
-- [Hello world](examples/hello-world/ro-crate-metadata.json)
+- [Ice cream shop example](examples/hello-world/ro-crate-metadata.json)
   (<a href="examples/hello-world/ro-crate-preview.html">preview</a>):
-  the smallest crate that follows the profile.
+  a fictional shop with a menu and an item.
+- [Minimal shop](examples/minimal/ro-crate-metadata.json)
+  (<a href="examples/minimal/ro-crate-preview.html">preview</a>):
+  a shop and menu without optional details.

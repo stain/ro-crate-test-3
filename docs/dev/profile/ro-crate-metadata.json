@@ -143,6 +143,45 @@
       },
       "hasPart": [
         {
+          "@id": "#class_IceCreamShop"
+        },
+        {
+          "@id": "#prop_name_IceCreamShop"
+        },
+        {
+          "@id": "#prop_hasMenu_IceCreamShop"
+        },
+        {
+          "@id": "#prop_description_IceCreamShop"
+        },
+        {
+          "@id": "#prop_address_IceCreamShop"
+        },
+        {
+          "@id": "#prop_openingHours_IceCreamShop"
+        },
+        {
+          "@id": "#class_Menu"
+        },
+        {
+          "@id": "#prop_name_Menu"
+        },
+        {
+          "@id": "#prop_description_Menu"
+        },
+        {
+          "@id": "#prop_hasMenuItem_Menu"
+        },
+        {
+          "@id": "#class_MenuItem"
+        },
+        {
+          "@id": "#prop_name_MenuItem"
+        },
+        {
+          "@id": "#prop_description_MenuItem"
+        },
+        {
           "@id": "#class_Root"
         },
         {
@@ -171,6 +210,9 @@
         },
         {
           "@id": "#prop_conformsTo_Root"
+        },
+        {
+          "@id": "#prop_about_Root"
         }
       ]
     },
@@ -204,6 +246,197 @@
           "@id": "https://stain.github.io/ro-crate-test-3/dev"
         }
       ]
+    },
+    {
+      "@id": "#class_IceCreamShop",
+      "@type": "rdfs:Class",
+      "rdfs:label": "IceCreamShop",
+      "name": "Ice cream shop",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/IceCreamShop"
+      },
+      "rdfs:comment": "An ice cream shop described by the crate."
+    },
+    {
+      "@id": "#prop_name_IceCreamShop",
+      "@type": "rdf:Property",
+      "rdfs:label": "name",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/name"
+      },
+      "rdfs:comment": "The name of the shop.",
+      "domainIncludes": {
+        "@id": "#class_IceCreamShop"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_hasMenu_IceCreamShop",
+      "@type": "rdf:Property",
+      "rdfs:label": "hasMenu",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/hasMenu"
+      },
+      "rdfs:comment": "A structured menu offered by the shop.",
+      "domainIncludes": {
+        "@id": "#class_IceCreamShop"
+      },
+      "rangeIncludes": {
+        "@id": "#class_Menu"
+      },
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_description_IceCreamShop",
+      "@type": "rdf:Property",
+      "rdfs:label": "description",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/description"
+      },
+      "rdfs:comment": "MAY: A short description of the shop.",
+      "domainIncludes": {
+        "@id": "#class_IceCreamShop"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_address_IceCreamShop",
+      "@type": "rdf:Property",
+      "rdfs:label": "address",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/address"
+      },
+      "rdfs:comment": "MAY: The shop's address, as text.",
+      "domainIncludes": {
+        "@id": "#class_IceCreamShop"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_openingHours_IceCreamShop",
+      "@type": "rdf:Property",
+      "rdfs:label": "openingHours",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/openingHours"
+      },
+      "rdfs:comment": "MAY: Opening hours using schema.org's day and time format.",
+      "domainIncludes": {
+        "@id": "#class_IceCreamShop"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      }
+    },
+    {
+      "@id": "#class_Menu",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Menu",
+      "name": "Menu",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/Menu"
+      },
+      "rdfs:comment": "A structured menu offered by an ice cream shop."
+    },
+    {
+      "@id": "#prop_name_Menu",
+      "@type": "rdf:Property",
+      "rdfs:label": "name",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/name"
+      },
+      "rdfs:comment": "The name of the menu.",
+      "domainIncludes": {
+        "@id": "#class_Menu"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_description_Menu",
+      "@type": "rdf:Property",
+      "rdfs:label": "description",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/description"
+      },
+      "rdfs:comment": "MAY: A short description of the menu.",
+      "domainIncludes": {
+        "@id": "#class_Menu"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_hasMenuItem_Menu",
+      "@type": "rdf:Property",
+      "rdfs:label": "hasMenuItem",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/hasMenuItem"
+      },
+      "rdfs:comment": "MAY: An item listed on the menu.",
+      "domainIncludes": {
+        "@id": "#class_Menu"
+      },
+      "rangeIncludes": {
+        "@id": "#class_MenuItem"
+      }
+    },
+    {
+      "@id": "#class_MenuItem",
+      "@type": "rdfs:Class",
+      "rdfs:label": "MenuItem",
+      "name": "Menu item",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/MenuItem"
+      },
+      "rdfs:comment": "An ice cream or other food or drink item listed on a menu."
+    },
+    {
+      "@id": "#prop_name_MenuItem",
+      "@type": "rdf:Property",
+      "rdfs:label": "name",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/name"
+      },
+      "rdfs:comment": "The name of the item.",
+      "domainIncludes": {
+        "@id": "#class_MenuItem"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_description_MenuItem",
+      "@type": "rdf:Property",
+      "rdfs:label": "description",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/description"
+      },
+      "rdfs:comment": "MAY: A short description of the item.",
+      "domainIncludes": {
+        "@id": "#class_MenuItem"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:maxCount": 1
     },
     {
       "@id": "#class_Root",
@@ -333,6 +566,22 @@
       },
       "rangeIncludes": {
         "@id": "#value_conformsTo_Root"
+      },
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_about_Root",
+      "@type": "rdf:Property",
+      "rdfs:label": "about",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/about"
+      },
+      "rdfs:comment": "The shops described by the dataset.",
+      "domainIncludes": {
+        "@id": "#class_Root"
+      },
+      "rangeIncludes": {
+        "@id": "#class_IceCreamShop"
       },
       "sh:minCount": 1
     }
