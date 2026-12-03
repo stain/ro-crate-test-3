@@ -32,7 +32,32 @@
       "license": {
         "@id": "http://spdx.org/licenses/Apache-2.0"
       },
-      "hasDefinedTerm": []
+      "hasDefinedTerm": [
+        {"@id": "https://stain.github.io/ro-crate-test-3/terms#Vanilla"},
+        {"@id": "https://stain.github.io/ro-crate-test-3/terms#Chocolate"},
+        {"@id": "https://stain.github.io/ro-crate-test-3/terms#Strawberry"}
+      ]
+    },
+    {
+      "@id": "https://stain.github.io/ro-crate-test-3/terms#Vanilla",
+      "@type": "DefinedTerm",
+      "name": "Vanilla",
+      "description": "The vanilla flavour.",
+      "inDefinedTermSet": {"@id": "https://stain.github.io/ro-crate-test-3/terms"}
+    },
+    {
+      "@id": "https://stain.github.io/ro-crate-test-3/terms#Chocolate",
+      "@type": "DefinedTerm",
+      "name": "Chocolate",
+      "description": "The chocolate flavour.",
+      "inDefinedTermSet": {"@id": "https://stain.github.io/ro-crate-test-3/terms"}
+    },
+    {
+      "@id": "https://stain.github.io/ro-crate-test-3/terms#Strawberry",
+      "@type": "DefinedTerm",
+      "name": "Strawberry",
+      "description": "The strawberry flavour.",
+      "inDefinedTermSet": {"@id": "https://stain.github.io/ro-crate-test-3/terms"}
     },
     {
       "@id": "http://spdx.org/licenses/Apache-2.0",
