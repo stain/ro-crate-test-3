@@ -1,0 +1,8 @@
+# Types and properties used in the entity pages that are not schema.org terms, with their IRIs.
+# A term without a prefix (Dataset, name) is schema.org unless listed under terms.
+prefixes:
+  dct: http://purl.org/dc/terms/
+terms:
+  # names as written in RO-Crates, for terms the RO-Crate 1.3 context maps outside schema.org
+  conformsTo: dct:conformsTo
+  File: schema:MediaObject

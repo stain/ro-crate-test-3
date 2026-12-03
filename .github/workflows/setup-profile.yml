@@ -1,0 +1,75 @@
+# Sets up a repository made from the template as a new profile, from a form:
+# Actions → Set up profile → Run workflow. It runs scripts/setup_profile.py and
+# commits the result to the default branch. Afterwards it does nothing: the
+# script refuses to run once template-dev/ is gone.
+name: Set up profile
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "The profile's name"
+        required: true
+      description:
+        description: "One sentence: which RO-Crates follow the profile"
+        required: true
+      authors:
+        description: "Authors, separated by ';', each as: Name https://orcid.org/0000-0000-0000-0000"
+        required: true
+      license:
+        description: "Licence of the specification, Profile Crate, terms and examples"
+        type: choice
+        options: [Apache-2.0, CC-BY-4.0, CC0-1.0, MIT, BSD-3-Clause]
+        default: Apache-2.0
+      base:
+        description: "Base of the profile's IRIs, ending in / (empty: the GitHub Pages URL, until w3id)"
+        required: false
+      token:
+        description: "Short name for SHACL folders and rocrate-validator (empty: the repository's name)"
+        required: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pyyaml
+      - name: Set up the profile
+        env:
+          NAME: ${{ inputs.name }}
+          DESCRIPTION: ${{ inputs.description }}
+          AUTHORS: ${{ inputs.authors }}
+          LICENSE_ID: ${{ inputs.license }}
+          BASE: ${{ inputs.base }}
+          TOKEN: ${{ inputs.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          args=(--name "$NAME" --description "$DESCRIPTION" --license "$LICENSE_ID" --repository "$REPOSITORY")
+          IFS=';' read -ra authors <<< "$AUTHORS"
+          for author in "${authors[@]}"; do
+            [ -n "${author// }" ] && args+=(--author "$author")
+          done
+          [ -n "$BASE" ] && args+=(--base "$BASE")
+          [ -n "$TOKEN" ] && args+=(--token "$TOKEN")
+          python scripts/setup_profile.py "${args[@]}"
+      - name: Commit and push
+        env:
+          NAME: ${{ inputs.name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Set up the profile: $NAME"
+          git push
+      - name: Rebuild the site
+        # a push by this workflow does not start other workflows by itself
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref "${{ github.ref_name }}"

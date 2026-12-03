@@ -1,0 +1,46 @@
+# TODO: set the profile's name, description and repository (see DEVELOPMENT.md, "Starting a new profile")
+site_name: RO-Crate profile template
+site_description: A template for RO-Crate profiles with MASP rules, SHACL shapes and mkdocs
+# repo_url: https://github.com/<owner>/<repository>
+theme:
+  name: readthedocs
+  custom_dir: overrides
+# Payload files of example RO-Crates are published as they are, not rendered as pages
+# (the build workflow copies them into the site)
+exclude_docs: |
+  */examples/**/*.md
+  */entities/*.md
+# Entity pages (docs/<version>/entities/*.md) are shown inside the specification
+# by this hook, where it has the line <!-- entities -->
+hooks:
+  - hooks/entities.py
+extra_css:
+  - stylesheets/extra.css
+# The navigation menu is in docs/.nav.yml and docs/<version>/.nav.yml (awesome-nav plugin),
+# so that new entity pages and released versions appear in it without editing this file.
+extra:
+  # Read by scripts/profile_tool.py (see DEVELOPMENT.md, "Versions, terms and identifiers").
+  profile:
+    # TODO: the base of the profile's IRIs, ending in "/": the w3id namespace once
+    # registered, such as https://w3id.org/<profile>/, until then the GitHub Pages URL.
+    # Versions are <base><version>, the development version <base>dev, and terms
+    # <base>terms#<Name>.
+    base: https://example.org/TODO-profile/
+    # TODO: a short name, used for the SHACL folders and by rocrate-validator
+    token: TODO-profile
+plugins:
+  - search
+  - awesome-nav
+  - mermaid2:
+      version: '12.2.0'
+      arguments:
+        layout: elk
+        theme: default
+        look: neo
+        flowchart:
+          wrappingWidth: 120
+          minNodeWidth: 120
+markdown_extensions:
+  - admonition
+  - toc:
+      permalink: true

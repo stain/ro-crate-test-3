@@ -1,0 +1,11 @@
+/* SPDX-License-Identifier: MIT
+   Copyright (c) 2026 The University of Manchester; see LICENSES/MIT.txt.
+   Copied from Five-Safes-RO-Crate (https://github.com/eScienceLab/Five-Safes-RO-Crate). */
+.wy-table-responsive table td,
+.wy-table-responsive table th {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.wy-nav-content {
+  max-width: 1000px;
+}

@@ -1,0 +1,5 @@
+site/
+node_modules/
+.conda_env/
+.venv/
+__pycache__/

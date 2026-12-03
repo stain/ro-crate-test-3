@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{#- FAIR Signposting (https://signposting.org/FAIR/): GitHub Pages cannot send Link
+    headers, so the links of a page are written into its <head>, from the page's
+    front matter (signposting: [...]), or else from extra.signposting in mkdocs.yml,
+    keyed by the page's source path. #}
+{%- block site_meta %}
+  {{- super() }}
+  {%- set signposting = (page.meta.signposting if page and page.meta and page.meta.signposting)
+        or (config.extra.signposting.get(page.file.src_uri) if page and page.file and config.extra.signposting) %}
+  {%- for link in signposting or [] %}
+    <link rel="{{ link.rel }}" href="{{ link.href }}"
+      {%- if link.type %} type="{{ link.type }}"{% endif %}
+      {%- if link.profile %} profile="{{ link.profile }}"{% endif %} />
+  {%- endfor %}
+{%- endblock %}
+
+{#- A version banner on each specification page, from its front matter
+    (version, status, permalink). #}
+{%- block content %}
+  {%- if page and page.meta and page.meta.version %}
+  <div class="admonition {{ 'warning' if page.meta.version == 'dev' else 'note' }} version-banner">
+    <p class="admonition-title">
+      {%- if page.meta.version == 'dev' %}Development version: a draft that changes until it is released
+      {%- else %}Version {{ page.meta.version }}{% if page.meta.status %} ({{ page.meta.status }}){% endif %}{% endif %}
+    </p>
+    <p>
+      {%- if page.meta.permalink %}Permalink: <a href="{{ page.meta.permalink }}">{{ page.meta.permalink }}</a>. {% endif %}
+      <a href="{{ nav.homepage.url | url }}">All versions and terms</a>.
+    </p>
+  </div>
+  {%- endif %}
+  {{ super() }}
+{%- endblock %}

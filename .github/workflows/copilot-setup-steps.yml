@@ -1,0 +1,38 @@
+# Prepares the environment of GitHub Copilot's cloud agent before it starts
+# work: these steps run before the agent's firewall is enabled, so the pinned
+# tools are installed here rather than by the agent.
+# See https://docs.github.com/en/copilot/customizing-copilot/customizing-the-development-environment-for-copilot-coding-agent
+# The agent still needs w3id.org, www.researchobject.org and unpkg.com on the
+# repository's Copilot firewall allowlist (DEVELOPMENT.md, "Starting a new profile").
+name: Copilot Setup Steps
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+  pull_request:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+
+jobs:
+  # The job must be called copilot-setup-steps for Copilot to use it.
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install the pinned npm tools (masp-validate, generate-masp-docs, rochtml, markdownlint-cli2)
+        run: npm ci
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install mkdocs and rocrate-validator
+        run: python -m pip install -r requirements.txt

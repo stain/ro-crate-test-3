@@ -1,0 +1,11 @@
+{
+  "name": "ro-crate-masp-profile",
+  "private": true,
+  "description": "Pinned command-line tools for building and checking the profile",
+  "devDependencies": {
+    "@crate-works/ro-crate-masp-tools": "0.1.0",
+    "@crate-works/ro-crate-masp-validator": "0.1.0",
+    "markdownlint-cli2": "0.24.2",
+    "ro-crate-html": "0.1.6"
+  }
+}

@@ -1,0 +1,96 @@
+# Copied from Five-Safes-RO-Crate and generalised. The site holds the landing page, the
+# development version (docs/dev/), every released version as a frozen folder
+# (docs/<version>/) and the version-less terms (docs/terms/); see DEVELOPMENT.md.
+name: Build and deploy documentation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # the release checks compare released folders and terms with the release tags
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      # the npm tools are pinned in package.json and package-lock.json
+      - run: npm ci
+      - name: Check Markdown
+        # the files to check are listed in .markdownlint-cli2.jsonc
+        run: npx --no-install markdownlint-cli2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Check generated files, releases and terms
+        run: python scripts/profile_tool.py check
+      - name: Validate the examples and fixtures
+        run: python scripts/profile_tool.py validate
+      - run: python -m mkdocs build --strict
+      - name: Generate documentation of the MASP rules
+        run: |
+          # one rules page for the Profile Crate of each version, in <version>/profile/rules/
+          find site -path 'site/*/profile/ro-crate-metadata.json' | while read -r crate; do
+            folder=$(dirname "$crate")
+            work="$RUNNER_TEMP/masp/${folder#site/}"
+            mkdir -p "$work" "$folder/rules"
+            cp "$crate" "$work/"
+            npx --no-install generate-masp-docs \
+              "$work/ro-crate-metadata.json" masp/profile-text.md "$work/profile-documentation.md"
+            # the page sits one level below the Profile Crate it documents
+            sed 's|rel="describedby" href="ro-crate-metadata.json"|rel="describedby" href="../ro-crate-metadata.json"|' \
+              "$work/index.html" > "$folder/rules/index.html"
+          done
+      - name: Copy the Markdown payload files of examples
+        run: |
+          # mkdocs.yml excludes them so they are not rendered as pages
+          (cd docs && find . -path './*/examples/*' -name '*.md' | xargs -r cp --parents -t ../site/)
+      - name: Generate RO-Crate previews
+        run: |
+          find site -name ro-crate-metadata.json | while read -r crate; do
+            npx --no-install rochtml "$crate"
+            # rochtml 0.1.6 omits the HTML5 doctype that RO-Crate 1.3 requires
+            sed -i '1s/^/<!DOCTYPE html>\n/' "$(dirname "$crate")/ro-crate-preview.html"
+          done
+      - name: Upload pull request preview
+        uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: documentation-preview
+          path: site/
+          retention-days: 3
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

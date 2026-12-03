@@ -1,0 +1,340 @@
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.3/context",
+    {
+      "@vocab": "http://schema.org/",
+      "sh": "http://www.w3.org/ns/shacl#",
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+      "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+      "prov": "http://www.w3.org/ns/prov#"
+    }
+  ],
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      },
+      "about": {
+        "@id": "https://example.org/TODO-profile/dev"
+      }
+    },
+    {
+      "@id": "https://example.org/TODO-profile/dev",
+      "@type": [
+        "Dataset",
+        "Profile"
+      ],
+      "name": "TODO: profile name",
+      "description": "TODO: one sentence on which RO-Crates follow this profile.",
+      "version": "dev",
+      "datePublished": "2026-12-03",
+      "license": {
+        "@id": "http://spdx.org/licenses/Apache-2.0"
+      },
+      "isProfileOf": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      },
+      "conformsTo": {
+        "@id": "https://language-research-technology.github.io/ro-crate-masp/profiles/ro-crate-masp/profile-crate/#profile"
+      },
+      "hasPart": [
+        {
+          "@id": "shacl/TODO-profile/dev/"
+        }
+      ],
+      "hasResource": [
+        {
+          "@id": "#hasSpecification"
+        },
+        {
+          "@id": "#hasGuidance"
+        },
+        {
+          "@id": "#hasSpecializedSchema"
+        },
+        {
+          "@id": "#hasValidation"
+        },
+        {
+          "@id": "#hasConformanceIndicators"
+        }
+      ],
+      "author": [
+        {
+          "@id": "https://orcid.org/TODO"
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/ro/crate/1.3",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "RO-Crate 1.3",
+      "version": "1.3"
+    },
+    {
+      "@id": "https://language-research-technology.github.io/ro-crate-masp/profiles/ro-crate-masp/profile-crate/#profile",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "RO-Crate MASP Profile"
+    },
+    {
+      "@id": "http://spdx.org/licenses/Apache-2.0",
+      "@type": "CreativeWork",
+      "name": "Apache License 2.0"
+    },
+    {
+      "@id": "https://orcid.org/TODO",
+      "@type": "Person",
+      "name": "TODO: name"
+    },
+    {
+      "@id": "https://example.org/TODO-profile/dev/",
+      "@type": "CreativeWork",
+      "name": "TODO: profile name, specification",
+      "encodingFormat": "text/html"
+    },
+    {
+      "@id": "https://example.org/TODO-profile/dev/profile/rules/",
+      "@type": "CreativeWork",
+      "name": "TODO: profile name, rules",
+      "encodingFormat": "text/html"
+    },
+    {
+      "@id": "shacl/TODO-profile/dev/",
+      "@type": "Dataset",
+      "name": "SHACL shapes for rocrate-validator",
+      "description": "Generated from the MASP rules; use with rocrate-validator -p TODO-profile."
+    },
+    {
+      "@id": "#hasSpecification",
+      "@type": "ResourceDescriptor",
+      "name": "Specification",
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/specification"
+      },
+      "hasArtifact": {
+        "@id": "https://example.org/TODO-profile/dev/"
+      }
+    },
+    {
+      "@id": "#hasGuidance",
+      "@type": "ResourceDescriptor",
+      "name": "Rules documentation",
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/guidance"
+      },
+      "hasArtifact": {
+        "@id": "https://example.org/TODO-profile/dev/profile/rules/"
+      }
+    },
+    {
+      "@id": "#hasSpecializedSchema",
+      "@type": "ResourceDescriptor",
+      "name": "Specialized Schema Terms",
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/schema"
+      },
+      "hasPart": [
+        {
+          "@id": "#class_Root"
+        },
+        {
+          "@id": "#class_MetadataDescriptor"
+        },
+        {
+          "@id": "#prop_id_MetadataDescriptor"
+        },
+        {
+          "@id": "#value_metadata_id"
+        },
+        {
+          "@id": "#prop_about_MetadataDescriptor"
+        },
+        {
+          "@id": "#prop_name_Root"
+        },
+        {
+          "@id": "#prop_description_Root"
+        },
+        {
+          "@id": "#prop_license_Root"
+        },
+        {
+          "@id": "#value_conformsTo_Root"
+        },
+        {
+          "@id": "#prop_conformsTo_Root"
+        }
+      ]
+    },
+    {
+      "@id": "#hasValidation",
+      "@type": "ResourceDescriptor",
+      "name": "SHACL shapes",
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/validation"
+      },
+      "hasArtifact": {
+        "@id": "shacl/TODO-profile/dev/"
+      }
+    },
+    {
+      "@id": "#hasConformanceIndicators",
+      "@type": "ResourceDescriptor",
+      "hasRole": {
+        "@id": "https://w3id.org/ro/conformance-indicators"
+      },
+      "hasArtifact": {
+        "@id": "#indicators"
+      }
+    },
+    {
+      "@id": "#indicators",
+      "@type": "ItemList",
+      "name": "Supported conformsTo identifiers",
+      "itemListElement": [
+        {
+          "@id": "https://example.org/TODO-profile/dev"
+        }
+      ]
+    },
+    {
+      "@id": "#class_Root",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Dataset",
+      "name": "Root data entity",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/Dataset"
+      },
+      "rdfs:comment": "The root data entity of an RO-Crate that follows this profile: the dataset the crate describes.",
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#class_MetadataDescriptor",
+      "@type": "rdfs:Class",
+      "rdfs:label": "CreativeWork",
+      "name": "RO-Crate Metadata Descriptor",
+      "rdfs:comment": "The metadata descriptor, which identifies the root data entity.",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/CreativeWork"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_id_MetadataDescriptor",
+      "@type": "rdf:Property",
+      "rdfs:label": "@id",
+      "domainIncludes": {
+        "@id": "#class_MetadataDescriptor"
+      },
+      "rangeIncludes": {
+        "@id": "#value_metadata_id"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#value_metadata_id",
+      "@type": "PropertyValue",
+      "name": "Metadata descriptor identifier",
+      "value": "ro-crate-metadata.json",
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_about_MetadataDescriptor",
+      "@type": "rdf:Property",
+      "rdfs:label": "about",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/about"
+      },
+      "domainIncludes": {
+        "@id": "#class_MetadataDescriptor"
+      },
+      "rangeIncludes": {
+        "@id": "#class_Root"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_name_Root",
+      "@type": "rdf:Property",
+      "rdfs:label": "name",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/name"
+      },
+      "rdfs:comment": "A short name for the dataset.",
+      "domainIncludes": {
+        "@id": "#class_Root"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_description_Root",
+      "@type": "rdf:Property",
+      "rdfs:label": "description",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/description"
+      },
+      "rdfs:comment": "What the dataset is, for someone who finds it.",
+      "domainIncludes": {
+        "@id": "#class_Root"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_license_Root",
+      "@type": "rdf:Property",
+      "rdfs:label": "license",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/license"
+      },
+      "rdfs:comment": "The licence of the dataset, as a URL or an entity.",
+      "domainIncludes": {
+        "@id": "#class_Root"
+      },
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#value_conformsTo_Root",
+      "@type": "PropertyValue",
+      "name": "This profile's IRI",
+      "value": {
+        "@id": "https://example.org/TODO-profile/dev"
+      },
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_conformsTo_Root",
+      "@type": "rdf:Property",
+      "rdfs:label": "conformsTo",
+      "prov:specializationOf": {
+        "@id": "http://purl.org/dc/terms/conformsTo"
+      },
+      "rdfs:comment": "This profile's IRI, among any others.",
+      "domainIncludes": {
+        "@id": "#class_Root"
+      },
+      "rangeIncludes": {
+        "@id": "#value_conformsTo_Root"
+      },
+      "sh:minCount": 1
+    }
+  ]
+}

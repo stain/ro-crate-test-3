@@ -1,0 +1,9 @@
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/TODO-profile/dev> a prof:Profile ;
+    rdfs:label """TODO: profile name""" ;
+    rdfs:comment """TODO: one sentence on which RO-Crates follow this profile.""" ;
+    prof:isProfileOf <https://w3id.org/ro/crate/1.3> ;
+    prof:isTransitiveProfileOf <https://w3id.org/ro/crate/1.3> , <https://w3id.org/ro/crate/1.2> ;
+    prof:hasToken """TODO-profile""" .

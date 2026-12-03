@@ -1,0 +1,16 @@
+RO-Crate profile template
+
+The template is dedicated to the public domain under CC0 1.0 (LICENSE),
+except for these files, which keep the licences of their sources:
+
+- scripts/masp_to_shacl.py: Apache License 2.0 (LICENSES/Apache-2.0.txt).
+  Copied from ro-crate-skills (https://github.com/stain/ro-crate-skills),
+  release v0.3.2, Copyright 2026 Stian Soiland-Reyes and contributors.
+- .agents/skills/ro-crate-*: Apache License 2.0 (LICENSES/Apache-2.0.txt).
+  The agent skills of ro-crate-skills, release v0.3.2, installed with
+  `gh skill install`; each SKILL.md records its source.
+  Copyright 2026 Stian Soiland-Reyes and contributors.
+- scripts/fix_xlsx_sync.py and docs/stylesheets/extra.css: MIT License
+  (LICENSES/MIT.txt), Copyright (c) 2026 The University of Manchester.
+  Copied from Five Safes RO-Crate
+  (https://github.com/eScienceLab/Five-Safes-RO-Crate).

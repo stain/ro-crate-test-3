@@ -1,0 +1,5 @@
+# The menu of this version (mkdocs-awesome-nav); "scripts/profile_tool.py
+# release" changes the title of a released copy to its version.
+title: Development version
+nav:
+  - Specification: index.md
