@@ -14,7 +14,7 @@
       "description": "The smallest RO-Crate that follows this profile.",
       "datePublished": "2026-12-03",
       "license": {"@id": "http://spdx.org/licenses/CC0-1.0"},
-      "conformsTo": {"@id": "https://example.org/TODO-profile/dev"}
+      "conformsTo": {"@id": "https://stain.github.io/ro-crate-test-3/dev"}
     },
     {
       "@id": "http://spdx.org/licenses/CC0-1.0",
@@ -22,9 +22,9 @@
       "name": "Creative Commons Zero v1.0 Universal"
     },
     {
-      "@id": "https://example.org/TODO-profile/dev",
+      "@id": "https://stain.github.io/ro-crate-test-3/dev",
       "@type": ["CreativeWork", "Profile"],
-      "name": "TODO: profile name, development version"
+      "name": "Test profile 2, development version"
     }
   ]
 }

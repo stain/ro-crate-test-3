@@ -1,24 +1,25 @@
 ---
 # The profile's metadata, from which the Profile Crate is generated
 profile:
-  name: "TODO: profile name"
-  description: "TODO: one sentence on which RO-Crates follow this profile."
-  license: {id: "http://spdx.org/licenses/Apache-2.0", name: Apache License 2.0}
+  name: "Test profile 2"
+  description: "RO-Crates about Ice cream shops and their menus"
+  license: {id: "http://spdx.org/licenses/Apache-2.0", name: "Apache License 2.0"}
   authors:
-    - {name: "TODO: name", id: "https://orcid.org/TODO"}
+    - {name: "Stian Soiland-Reyes", id: "https://orcid.org/0000-0001-9842-9718"}
 date: 2026-12-03
 version: dev
 status: draft
-permalink: https://example.org/TODO-profile/dev
+permalink: https://stain.github.io/ro-crate-test-3/dev
 signposting:
   - {rel: describedby, href: profile/ro-crate-metadata.json, type: application/ld+json, profile: 'https://w3id.org/ro/crate'}
-  - {rel: cite-as, href: 'https://example.org/TODO-profile/dev'}
+  - {rel: cite-as, href: 'https://stain.github.io/ro-crate-test-3/dev'}
   - {rel: license, href: 'http://spdx.org/licenses/Apache-2.0'}
+  - {rel: author, href: 'https://orcid.org/0000-0001-9842-9718'}
   - {rel: type, href: 'https://schema.org/CreativeWork'}
   - {rel: type, href: 'https://schema.org/AboutPage'}
 ---
 
-# TODO: profile name
+# Test profile 2
 
 ## Overview
 

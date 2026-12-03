@@ -17,17 +17,17 @@
         "@id": "https://w3id.org/ro/crate/1.3"
       },
       "about": {
-        "@id": "https://example.org/TODO-profile/dev"
+        "@id": "https://stain.github.io/ro-crate-test-3/dev"
       }
     },
     {
-      "@id": "https://example.org/TODO-profile/dev",
+      "@id": "https://stain.github.io/ro-crate-test-3/dev",
       "@type": [
         "Dataset",
         "Profile"
       ],
-      "name": "TODO: profile name",
-      "description": "TODO: one sentence on which RO-Crates follow this profile.",
+      "name": "Test profile 2",
+      "description": "RO-Crates about Ice cream shops and their menus",
       "version": "dev",
       "datePublished": "2026-12-03",
       "license": {
@@ -41,7 +41,7 @@
       },
       "hasPart": [
         {
-          "@id": "shacl/TODO-profile/dev/"
+          "@id": "shacl/ro-crate-test-3/dev/"
         }
       ],
       "hasResource": [
@@ -63,7 +63,7 @@
       ],
       "author": [
         {
-          "@id": "https://orcid.org/TODO"
+          "@id": "https://orcid.org/0000-0001-9842-9718"
         }
       ]
     },
@@ -90,27 +90,27 @@
       "name": "Apache License 2.0"
     },
     {
-      "@id": "https://orcid.org/TODO",
+      "@id": "https://orcid.org/0000-0001-9842-9718",
       "@type": "Person",
-      "name": "TODO: name"
+      "name": "Stian Soiland-Reyes"
     },
     {
-      "@id": "https://example.org/TODO-profile/dev/",
+      "@id": "https://stain.github.io/ro-crate-test-3/dev/",
       "@type": "CreativeWork",
-      "name": "TODO: profile name, specification",
+      "name": "Test profile 2, specification",
       "encodingFormat": "text/html"
     },
     {
-      "@id": "https://example.org/TODO-profile/dev/profile/rules/",
+      "@id": "https://stain.github.io/ro-crate-test-3/dev/profile/rules/",
       "@type": "CreativeWork",
-      "name": "TODO: profile name, rules",
+      "name": "Test profile 2, rules",
       "encodingFormat": "text/html"
     },
     {
-      "@id": "shacl/TODO-profile/dev/",
+      "@id": "shacl/ro-crate-test-3/dev/",
       "@type": "Dataset",
       "name": "SHACL shapes for rocrate-validator",
-      "description": "Generated from the MASP rules; use with rocrate-validator -p TODO-profile."
+      "description": "Generated from the MASP rules; use with rocrate-validator -p ro-crate-test-3."
     },
     {
       "@id": "#hasSpecification",
@@ -120,7 +120,7 @@
         "@id": "http://www.w3.org/ns/dx/prof/role/specification"
       },
       "hasArtifact": {
-        "@id": "https://example.org/TODO-profile/dev/"
+        "@id": "https://stain.github.io/ro-crate-test-3/dev/"
       }
     },
     {
@@ -131,7 +131,7 @@
         "@id": "http://www.w3.org/ns/dx/prof/role/guidance"
       },
       "hasArtifact": {
-        "@id": "https://example.org/TODO-profile/dev/profile/rules/"
+        "@id": "https://stain.github.io/ro-crate-test-3/dev/profile/rules/"
       }
     },
     {
@@ -182,7 +182,7 @@
         "@id": "http://www.w3.org/ns/dx/prof/role/validation"
       },
       "hasArtifact": {
-        "@id": "shacl/TODO-profile/dev/"
+        "@id": "shacl/ro-crate-test-3/dev/"
       }
     },
     {
@@ -201,7 +201,7 @@
       "name": "Supported conformsTo identifiers",
       "itemListElement": [
         {
-          "@id": "https://example.org/TODO-profile/dev"
+          "@id": "https://stain.github.io/ro-crate-test-3/dev"
         }
       ]
     },
@@ -316,7 +316,7 @@
       "@type": "PropertyValue",
       "name": "This profile's IRI",
       "value": {
-        "@id": "https://example.org/TODO-profile/dev"
+        "@id": "https://stain.github.io/ro-crate-test-3/dev"
       },
       "sh:minCount": 1
     },

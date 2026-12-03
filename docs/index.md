@@ -1,6 +1,6 @@
-# TODO: profile name
+# Test profile 2
 
-TODO: one paragraph on what this RO-Crate profile is for.
+RO-Crates about Ice cream shops and their menus
 
 The profile is identified by its version: a crate that follows it lists the
 version's IRI in `conformsTo`. Released versions never change; terms are

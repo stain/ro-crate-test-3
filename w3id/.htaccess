@@ -9,15 +9,15 @@ RewriteEngine on
 # A version or the development version, asked for as JSON-LD: its Profile Crate.
 RewriteCond %{HTTP_ACCEPT} application/ld\+json [OR]
 RewriteCond %{HTTP_ACCEPT} application/json
-RewriteRule ^(dev|[0-9][^/]*)/?$ https://OWNER.github.io/REPOSITORY/$1/profile/ro-crate-metadata.json [R=303,L]
+RewriteRule ^(dev|[0-9][^/]*)/?$ https://stain.github.io/ro-crate-test-3/$1/profile/ro-crate-metadata.json [R=303,L]
 
 # The terms, asked for as JSON-LD: the terms crate.
 RewriteCond %{HTTP_ACCEPT} application/ld\+json [OR]
 RewriteCond %{HTTP_ACCEPT} application/json
-RewriteRule ^terms/?$ https://OWNER.github.io/REPOSITORY/terms/ro-crate-metadata.json [R=303,L]
+RewriteRule ^terms/?$ https://stain.github.io/ro-crate-test-3/terms/ro-crate-metadata.json [R=303,L]
 
 # Anything else goes to the same path on GitHub Pages: the landing page, a
 # version (https://w3id.org/PROFILE/0.1), the development version, the terms
 # page (a term https://w3id.org/PROFILE/terms#Name arrives as /terms; the
 # browser keeps #Name), and files such as 0.1/profile/ro-crate-metadata.json.
-RewriteRule ^(.*)$ https://OWNER.github.io/REPOSITORY/$1 [R=302,L]
+RewriteRule ^(.*)$ https://stain.github.io/ro-crate-test-3/$1 [R=302,L]

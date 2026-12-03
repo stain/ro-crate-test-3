@@ -1,8 +1,8 @@
 # PROFILE
 
-TODO: the profile's name, as an RO-Crate profile, published at
-<https://OWNER.github.io/REPOSITORY/> from
-<https://github.com/OWNER/REPOSITORY>.
+Test profile 2, an RO-Crate profile, published at
+<https://stain.github.io/ro-crate-test-3/> from
+<https://github.com/stain/ro-crate-test-3>.
 
 This w3id namespace redirects to the profile's GitHub Pages site:
 `https://w3id.org/PROFILE/` to its landing page,

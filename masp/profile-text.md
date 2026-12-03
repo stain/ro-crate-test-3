@@ -1,4 +1,4 @@
-# TODO profile name and version: machine-actionable rules
+# Test profile 2: machine-actionable rules
 
 These pages are generated from the [MASP](https://github.com/Language-Research-Technology/ro-crate-masp) rules in the profile's [Profile Crate](../ro-crate-metadata.json). The [profile specification](../../index.html) is normative; the rules restate its requirements for validators, editors and this documentation.
 

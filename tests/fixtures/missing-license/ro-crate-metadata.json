@@ -18,16 +18,16 @@
       "description": "Like the hello world example, but without a licence: it MUST fail validation.",
       "datePublished": "2026-12-03",
       "conformsTo": {
-        "@id": "https://example.org/TODO-profile/dev"
+        "@id": "https://stain.github.io/ro-crate-test-3/dev"
       }
     },
     {
-      "@id": "https://example.org/TODO-profile/dev",
+      "@id": "https://stain.github.io/ro-crate-test-3/dev",
       "@type": [
         "CreativeWork",
         "Profile"
       ],
-      "name": "TODO: profile name, development version"
+      "name": "Test profile 2, development version"
     }
   ]
 }
